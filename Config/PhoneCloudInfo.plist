@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Personal OS</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>读取现有日程以规划时间，并在你确认后写入选定的事件。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>在你确认后同步指定任务到提醒事项。</string>
+	<key>PersonalOSCloudContainer</key>
+	<string>$(PERSONALOS_CLOUD_CONTAINER)</string>
+	<key>PersonalOSCloudEnabled</key>
+	<string>$(PERSONALOS_CLOUD_ENABLED)</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+{
+  "tool": "Built-in image_gen",
+  "source": "AppIcon-master.png",
+  "prompt": "Use case: logo-brand.\nCreate one polished production app icon for Personal OS, a quiet personal planning and time-tracking app for Mac and iPhone. Render a 1024 x 1024 square image.\nA single centered native macOS rounded-square tile, occupying about 84% of the canvas, with genuinely transparent space outside it. Use the app's existing muted blue (#779AC8), warm off-white, and a tiny muted mint (#7BAF98) accent. The tile has restrained satin ceramic depth, very subtle edge lighting, and smooth rounded corners.\nThe mark is one large clean off-white clock/orbit ring with a small opening at the upper right and a small mint dot at the opening, suggesting a goal on a timeline. Inside the ring, two bold simple rounded clock hands, readable at small Dock sizes. Keep the silhouette strong, balanced, calm and sophisticated. Straight-on view, no perspective tilt. No text, initials, numbers, checklists, calendars, Apple logo, multiple variants, device mockup, background scenery or watermark. No fine detail, excessive shine or heavy shadow. Deliver the icon itself, not a presentation board.",
+  "packaging": "Apple asset catalog; Mac alpha preserved, iOS flattened to opaque blue."
+}

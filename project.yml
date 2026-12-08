@@ -1,0 +1,134 @@
+name: PersonalOS
+options:
+  deploymentTarget:
+    macOS: '14.0'
+    iOS: '17.0'
+configs:
+  Debug: debug
+  Release: release
+  CloudDebug: debug
+packages:
+  PersonalCore:
+    path: Core
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CODE_SIGN_STYLE: Automatic
+    CURRENT_PROJECT_VERSION: 2
+    MARKETING_VERSION: '0.1.0'
+    PERSONALOS_CLOUD_CONTAINER: iCloud.com.example.PersonalOS
+    PERSONALOS_CLOUD_ENABLED: 'NO'
+    GENERATE_INFOPLIST_FILE: YES
+  configs:
+    CloudDebug:
+      PERSONALOS_CLOUD_ENABLED: 'YES'
+targets:
+  PersonalOSLegacyStore:
+    type: tool
+    platform: macOS
+    sources: [Tests/LegacyStore]
+    dependencies:
+      - package: PersonalCore
+  PersonalOSModelTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests/Models
+      - Shared/Models.swift
+      - Shared/OriginalCapture.swift
+      - Shared/LocalWorkflows.swift
+    dependencies:
+      - package: PersonalCore
+      - target: PersonalOSLegacyStore
+        link: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.PersonalOS.modeltests
+  PersonalOSMacUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [Tests/UI]
+    dependencies:
+      - target: PersonalOSMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.PersonalOS.mac.uitests
+  PersonalOSPhoneUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/UI]
+    dependencies:
+      - target: PersonalOSPhone
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.PersonalOS.ios.uitests
+  PersonalOSMac:
+    type: application
+    platform: macOS
+    sources: [Shared]
+    dependencies:
+      - package: PersonalCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.PersonalOS.mac
+        PRODUCT_NAME: PersonalOS
+        INFOPLIST_FILE: Config/Info.plist
+        ENABLE_HARDENED_RUNTIME: YES
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        CloudDebug:
+          CODE_SIGN_ENTITLEMENTS: Config/CloudMac.entitlements
+  PersonalOSPhone:
+    type: application
+    platform: iOS
+    sources: [Shared]
+    dependencies:
+      - package: PersonalCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.PersonalOS.ios
+        PRODUCT_NAME: PersonalOS
+        INFOPLIST_FILE: Config/Info.plist
+        TARGETED_DEVICE_FAMILY: '1,2'
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        CloudDebug:
+          CODE_SIGN_ENTITLEMENTS: Config/CloudPhone.entitlements
+          INFOPLIST_FILE: Config/PhoneCloudInfo.plist
+schemes:
+  PersonalOSModelTests:
+    build:
+      targets:
+        PersonalOSModelTests: all
+    test:
+      targets: [PersonalOSModelTests]
+  PersonalOSMac:
+    build:
+      targets:
+        PersonalOSMac: all
+    run:
+      config: Debug
+    test:
+      targets: [PersonalOSMacUITests]
+  PersonalOSPhone:
+    build:
+      targets:
+        PersonalOSPhone: all
+    run:
+      config: Debug
+    test:
+      targets: [PersonalOSPhoneUITests]
+  PersonalOSMacCloud:
+    build:
+      targets:
+        PersonalOSMac: all
+    run:
+      config: CloudDebug
+  PersonalOSPhoneCloud:
+    build:
+      targets:
+        PersonalOSPhone: all
+    run:
+      config: CloudDebug
